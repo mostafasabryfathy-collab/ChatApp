@@ -21,7 +21,7 @@ const ScholarChat({super.key});
     return MaterialApp(
       routes: {
         'LoginPage': (context) =>  LoginPage(),
-        RegisterPage.id: (context) =>  RegisterPage(),
+        'RegisterPage': (context) =>  RegisterPage(),
       },
       initialRoute: 'LoginPage',
     );
