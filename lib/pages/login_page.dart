@@ -1,3 +1,5 @@
+import 'package:chat_app_new/helper/show_snack_bar.dart';
+import 'package:chat_app_new/pages/chat_page.dart';
 import 'package:chat_app_new/widget/constant.dart';
 import 'package:chat_app_new/widget/custom_button.dart';
 import 'package:chat_app_new/widget/custom_text_field.dart';
@@ -7,7 +9,7 @@ import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 class LoginPage extends StatefulWidget {
   LoginPage({Key? key}) : super(key: key);
-
+  static String id = 'LoginPage';
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -24,6 +26,8 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return ModalProgressHUD(
+      color: Colors.black,
+      progressIndicator: const CircularProgressIndicator(color: Colors.white),
       inAsyncCall: isLoading,
       child: Scaffold(
         backgroundColor: kPrimaryColor,
@@ -34,14 +38,10 @@ class _LoginPageState extends State<LoginPage> {
             child: ListView(
               children: [
                 const SizedBox(height: 100),
-                const Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Image(
-                      image: AssetImage('assets/images/scholar.png'),
-
-                      height: 100,
-                    ),
+                    Image.asset(klogo, height: 100),
                   ],
                 ),
                 const SizedBox(height: 20),
@@ -94,8 +94,7 @@ class _LoginPageState extends State<LoginPage> {
                     if (formKey.currentState!.validate()) {
                       try {
                         await loginUser();
-                      showSnackBar(context, 'User Registered Successfully');
-
+                        Navigator.pushNamed(context, ChatPage.id);
                         isLoading = true;
                         setState(() {});
                       } on FirebaseAuthException catch (ex) {
@@ -104,14 +103,11 @@ class _LoginPageState extends State<LoginPage> {
                             context,
                             'No user found for that email.',
                           );
-                          {}
                         } else if (ex.code == 'wrong-password') {
                           showSnackBar(context, 'Invalid password.');
-                          {}
                         }
                       } catch (ex) {
                         showSnackBar(context, 'Error: ${ex.toString()}');
-                        {}
                       }
                       isLoading = false;
                       setState(() {});
@@ -153,12 +149,4 @@ class _LoginPageState extends State<LoginPage> {
         .signInWithEmailAndPassword(email: email!, password: password!);
     return user;
   }
-}
-
-
-
-void showSnackBar(BuildContext context, String message) {
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(message), backgroundColor: Colors.red));
 }

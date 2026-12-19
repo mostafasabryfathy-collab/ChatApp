@@ -1,3 +1,4 @@
+import 'package:chat_app_new/pages/chat_page.dart';
 import 'package:chat_app_new/pages/login_page.dart';
 import 'package:chat_app_new/pages/register_page.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -20,10 +21,11 @@ const ScholarChat({super.key});
   Widget build(BuildContext context) {
     return MaterialApp(
       routes: {
-        'LoginPage': (context) =>  LoginPage(),
-        'RegisterPage': (context) =>  RegisterPage(),
+        LoginPage.id: (context) =>  LoginPage(),
+        RegisterPage.id: (context) =>  RegisterPage(),
+        ChatPage.id: (context) =>  const ChatPage(),
       },
-      initialRoute: 'LoginPage',
+      initialRoute: LoginPage.id,
     );
   }
 }

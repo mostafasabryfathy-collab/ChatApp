@@ -1,3 +1,5 @@
+import 'package:chat_app_new/helper/show_snack_bar.dart';
+import 'package:chat_app_new/pages/chat_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:chat_app_new/widget/constant.dart';
@@ -6,19 +8,15 @@ import 'package:chat_app_new/widget/custom_text_field.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 class RegisterPage extends StatefulWidget {
-   RegisterPage({Key? key}) : super(key: key);
-
+    RegisterPage({Key? key}) : super(key: key);
+ static String id = 'RegisterPage';
   @override
   State<RegisterPage> createState() => _RegisterPageState();
 }
 
 class _RegisterPageState extends State<RegisterPage> {
   bool isLoading = false;
-
-  String? email;
-
-  String? password;
-
+  String? email , password;
   GlobalKey<FormState> formKey = GlobalKey();
 
   @override
@@ -39,11 +37,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Image(
-                      image: AssetImage('assets/images/scholar.png'),
-
-                      height: 100,
-                    ),
+                    Image.asset(klogo, height: 100),
                   ],
                 ),
                 const SizedBox(height: 20),
@@ -96,7 +90,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         isLoading = true;
 
                         });
-                        showSnackBar(context, 'User Registered Successfully');
+                        Navigator.pushNamed(context, ChatPage.id);
                       } on FirebaseAuthException catch (ex) {
                         if (ex.code == 'weak-password') {
                           showSnackBar(context, 'Error: ${ex.toString()}');
@@ -109,11 +103,11 @@ class _RegisterPageState extends State<RegisterPage> {
                         showSnackBar(context, 'Error: ${ex.toString()}');
                         {}
                       }
-                  finally {
+                
                         setState(() {
                           isLoading = false;
                         });
-                      }
+                      
                     } else {}
                   },
                   text: 'Register',
@@ -146,11 +140,7 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 
-  void showSnackBar(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: Colors.red),
-    );
-  }
+ 
 
   Future<UserCredential> registerUser() async {
     UserCredential user = await FirebaseAuth.instance
